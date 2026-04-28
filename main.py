@@ -8,8 +8,6 @@ import pygame
 import os
 from colorama import Fore, Style, init
 import random
-
-
 #Main Boxes for Board
 # list of combine boxes
 board = [1,2,3,4,5,6,7,8,9]
