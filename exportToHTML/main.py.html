@@ -1,0 +1,305 @@
+<html>
+<head>
+<title>main.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+main.py</font>
+</center></td></tr></table>
+<pre>
+<span class="s1">import </span><span class="s0">sys</span>
+<span class="s1">import </span><span class="s0">time</span>
+<span class="s1">from </span><span class="s0">random </span><span class="s1">import </span><span class="s0">random</span>
+<span class="s1">from </span><span class="s0">unittest </span><span class="s1">import </span><span class="s0">skip</span>
+
+<span class="s1">import </span><span class="s0">pygame</span>
+<span class="s1">import </span><span class="s0">os</span>
+<span class="s1">from </span><span class="s0">colorama </span><span class="s1">import </span><span class="s0">Fore</span><span class="s2">, </span><span class="s0">Style</span><span class="s2">, </span><span class="s0">init</span>
+<span class="s1">import </span><span class="s0">random</span>
+
+
+<span class="s3">#Main Boxes for Board</span>
+<span class="s3"># list of combine boxes</span>
+<span class="s0">board </span><span class="s2">= [</span><span class="s4">1</span><span class="s2">,</span><span class="s4">2</span><span class="s2">,</span><span class="s4">3</span><span class="s2">,</span><span class="s4">4</span><span class="s2">,</span><span class="s4">5</span><span class="s2">,</span><span class="s4">6</span><span class="s2">,</span><span class="s4">7</span><span class="s2">,</span><span class="s4">8</span><span class="s2">,</span><span class="s4">9</span><span class="s2">]</span>
+
+<span class="s3">#Player/computer chooses element</span>
+<span class="s1">while True</span><span class="s2">:  </span><span class="s3"># X or O user selection</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Loading.&quot;</span><span class="s2">)</span>
+   <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+   <span class="s0">os</span><span class="s2">.</span><span class="s0">system</span><span class="s2">(</span><span class="s5">'cls' </span><span class="s1">if </span><span class="s0">os</span><span class="s2">.</span><span class="s0">name </span><span class="s2">== </span><span class="s5">'nt' </span><span class="s1">else </span><span class="s5">'clear'</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Loading.&quot;</span><span class="s2">)</span>
+   <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+   <span class="s0">os</span><span class="s2">.</span><span class="s0">system</span><span class="s2">(</span><span class="s5">'cls' </span><span class="s1">if </span><span class="s0">os</span><span class="s2">.</span><span class="s0">name </span><span class="s2">== </span><span class="s5">'nt' </span><span class="s1">else </span><span class="s5">'clear'</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Loading...&quot;</span><span class="s2">)</span>
+   <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+   <span class="s0">os</span><span class="s2">.</span><span class="s0">system</span><span class="s2">(</span><span class="s5">'cls' </span><span class="s1">if </span><span class="s0">os</span><span class="s2">.</span><span class="s0">name </span><span class="s2">== </span><span class="s5">'nt' </span><span class="s1">else </span><span class="s5">'clear'</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Welcome to the Tic-Tak-Toe game&quot;</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Pick a color for text&quot;</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;R: for red.&quot;</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;B: for blue.&quot;</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;M: for magenta.&quot;</span><span class="s2">)</span>
+   <span class="s0">color_pick </span><span class="s2">= </span><span class="s0">input</span><span class="s2">(</span><span class="s5">&quot;color selection:&quot;</span><span class="s2">)</span>
+   <span class="s1">if </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;R&quot; </span><span class="s1">or </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;r&quot;</span><span class="s2">:</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s0">Fore</span><span class="s2">.</span><span class="s0">RED</span><span class="s2">+</span><span class="s5">&quot;Bloody &gt;:[&quot;</span><span class="s2">)</span>
+   <span class="s1">if </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;B&quot; </span><span class="s1">or </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;b&quot;</span><span class="s2">:</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s0">Fore</span><span class="s2">.</span><span class="s0">BLUE</span><span class="s2">+</span><span class="s5">&quot;Feeling blue :(&quot;</span><span class="s2">)</span>
+   <span class="s1">if </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;M&quot; </span><span class="s1">or </span><span class="s0">color_pick </span><span class="s2">== </span><span class="s5">&quot;m&quot;</span><span class="s2">:</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s0">Fore</span><span class="s2">.</span><span class="s0">LIGHTMAGENTA_EX</span><span class="s2">+</span><span class="s5">&quot;You use T-mobile?&quot;</span><span class="s2">)</span>
+   <span class="s1">else</span><span class="s2">:</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Im assuming your basic or couldn't listen to basic instruction so here is basic white :|&quot;</span><span class="s2">)</span>
+   <span class="s0">os</span><span class="s2">.</span><span class="s0">system</span><span class="s2">(</span><span class="s5">'cls' </span><span class="s1">if </span><span class="s0">os</span><span class="s2">.</span><span class="s0">name </span><span class="s2">== </span><span class="s5">'nt' </span><span class="s1">else </span><span class="s5">'clear'</span><span class="s2">)</span>
+   <span class="s0">user_element </span><span class="s2">= </span><span class="s0">input</span><span class="s2">(</span><span class="s5">&quot;SELECT: X or O:&quot;</span><span class="s2">)</span>
+   <span class="s0">comp_element </span><span class="s2">= </span><span class="s5">&quot;&quot;  </span><span class="s3"># empty</span>
+   <span class="s1">global </span><span class="s0">user_points</span>
+   <span class="s1">global </span><span class="s0">comp_points</span>
+   <span class="s0">user_points </span><span class="s2">= </span><span class="s4">0</span>
+   <span class="s0">comp_points </span><span class="s2">= </span><span class="s4">0</span>
+
+   <span class="s1">if </span><span class="s0">user_element </span><span class="s2">== </span><span class="s5">&quot;X&quot; </span><span class="s1">or </span><span class="s0">user_element </span><span class="s2">== </span><span class="s5">&quot;x&quot;</span><span class="s2">: </span><span class="s3">#if user picks &quot;x&quot;</span>
+      <span class="s0">user_element </span><span class="s2">= </span><span class="s5">&quot;X&quot;</span>
+      <span class="s0">comp_element </span><span class="s2">= </span><span class="s5">&quot;O&quot;</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You selected: X&quot;</span><span class="s2">)</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is: O&quot;</span><span class="s2">)</span>
+      <span class="s0">user_input_Hist </span><span class="s2">= []  </span><span class="s3"># to save user inputs</span>
+      <span class="s1">break</span>
+   <span class="s1">if </span><span class="s0">user_element </span><span class="s2">== </span><span class="s5">&quot;O&quot; </span><span class="s1">or </span><span class="s0">user_element </span><span class="s2">== </span><span class="s5">&quot;o&quot;</span><span class="s2">: </span><span class="s3">#if user picks &quot;o&quot;</span>
+      <span class="s0">user_element </span><span class="s2">= </span><span class="s5">&quot;O&quot;</span>
+      <span class="s0">comp_element </span><span class="s2">= </span><span class="s5">&quot;X&quot;</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You selected: O&quot;</span><span class="s2">)</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is: X&quot;</span><span class="s2">)</span>
+      <span class="s0">user_input_Hist </span><span class="s2">= []  </span><span class="s3"># to save user inputs</span>
+      <span class="s1">break</span>
+   <span class="s1">else</span><span class="s2">:  </span><span class="s3">#if user picks neither, will loop</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot; Pls Select X or O&quot;</span><span class="s2">)</span>
+
+<span class="s1">def </span><span class="s0">clear_screen</span><span class="s2">():</span>
+   <span class="s0">os</span><span class="s2">.</span><span class="s0">system</span><span class="s2">(</span><span class="s5">'cls' </span><span class="s1">if </span><span class="s0">os</span><span class="s2">.</span><span class="s0">name </span><span class="s2">== </span><span class="s5">'nt' </span><span class="s1">else </span><span class="s5">'clear'</span><span class="s2">)</span>
+
+
+<span class="s1">def </span><span class="s0">show_board</span><span class="s2">(): </span><span class="s3"># Shows board to user</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot; Your Score:&quot;</span><span class="s2">, </span><span class="s0">user_points</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot; Play Score:&quot;</span><span class="s2">, </span><span class="s0">comp_points</span><span class="s2">)</span>
+   <span class="s1">for </span><span class="s0">i </span><span class="s1">in </span><span class="s0">range</span><span class="s2">(</span><span class="s4">0</span><span class="s2">, </span><span class="s4">3</span><span class="s2">):</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;[&quot;</span><span class="s2">,</span><span class="s0">board</span><span class="s2">[</span><span class="s0">i</span><span class="s2">],</span><span class="s5">&quot;]&quot;</span><span class="s2">, </span><span class="s0">end</span><span class="s2">=</span><span class="s5">&quot;&quot;</span><span class="s2">)</span>
+      <span class="s1">if </span><span class="s0">i </span><span class="s2">== </span><span class="s4">2</span><span class="s2">:</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s0">sep</span><span class="s2">=</span><span class="s5">&quot;</span><span class="s1">\n</span><span class="s5">&quot;</span><span class="s2">)</span>
+   <span class="s1">for </span><span class="s0">i </span><span class="s1">in </span><span class="s0">range</span><span class="s2">(</span><span class="s4">3</span><span class="s2">, </span><span class="s4">6</span><span class="s2">):</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;[&quot;</span><span class="s2">,</span><span class="s0">board</span><span class="s2">[</span><span class="s0">i</span><span class="s2">],</span><span class="s5">&quot;]&quot;</span><span class="s2">, </span><span class="s0">end</span><span class="s2">=</span><span class="s5">&quot;&quot;</span><span class="s2">)</span>
+      <span class="s1">if </span><span class="s0">i </span><span class="s2">== </span><span class="s4">5</span><span class="s2">:</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s0">sep</span><span class="s2">=</span><span class="s5">&quot;</span><span class="s1">\n</span><span class="s5">&quot;</span><span class="s2">)</span>
+   <span class="s1">for </span><span class="s0">i </span><span class="s1">in </span><span class="s0">range</span><span class="s2">(</span><span class="s4">6</span><span class="s2">, </span><span class="s4">9</span><span class="s2">):</span>
+      <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;[&quot;</span><span class="s2">,</span><span class="s0">board</span><span class="s2">[</span><span class="s0">i</span><span class="s2">],</span><span class="s5">&quot;]&quot;</span><span class="s2">, </span><span class="s0">end</span><span class="s2">=</span><span class="s5">&quot;&quot;</span><span class="s2">)</span>
+   <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;</span><span class="s1">\n</span><span class="s5">&quot;</span><span class="s2">)</span>
+
+<span class="s1">def </span><span class="s0">user_pick_position</span><span class="s2">():</span>
+   <span class="s1">while True</span><span class="s2">:</span>
+      <span class="s1">global </span><span class="s0">user_input</span>
+      <span class="s1">global </span><span class="s0">quit_after_turn</span>
+      <span class="s0">show_board</span><span class="s2">()</span>
+      <span class="s1">try</span><span class="s2">:  </span><span class="s3"># try for value error</span>
+         <span class="s0">user_input </span><span class="s2">= </span><span class="s0">int</span><span class="s2">(</span><span class="s0">input</span><span class="s2">(</span><span class="s5">&quot; Pick an interger 1-9 or 67 to quit:&quot;</span><span class="s2">))</span>
+      <span class="s1">except </span><span class="s0">ValueError</span><span class="s2">:</span>
+         <span class="s3">#clear_screen()</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Please enter an integer.&quot;</span><span class="s2">)</span>
+         <span class="s1">continue</span>
+      <span class="s1">if </span><span class="s0">user_input </span><span class="s2">== </span><span class="s4">67</span><span class="s2">:</span>
+         <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s0">quit_game_loop</span><span class="s2">()</span>
+      <span class="s1">if </span><span class="s0">user_input </span><span class="s2">&gt;= </span><span class="s4">1 </span><span class="s1">and </span><span class="s0">user_input </span><span class="s2">&lt;= </span><span class="s4">9</span><span class="s2">:</span>
+         <span class="s0">user_input </span><span class="s2">-= </span><span class="s4">1  </span><span class="s3"># matches user_input to irratable list</span>
+         <span class="s1">if </span><span class="s0">user_input </span><span class="s1">in </span><span class="s0">user_input_Hist</span><span class="s2">:  </span><span class="s3"># if in list user must choose another space</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;That space is already occupied, pick another one.&quot;</span><span class="s2">)</span>
+         <span class="s1">else</span><span class="s2">:</span>
+            <span class="s0">user_input_Hist</span><span class="s2">.</span><span class="s0">append</span><span class="s2">(</span><span class="s0">user_input</span><span class="s2">)</span>
+            <span class="s0">board</span><span class="s2">[</span><span class="s0">user_input</span><span class="s2">] = </span><span class="s0">user_element</span>
+            <span class="s3"># clear_screen()</span>
+            <span class="s3"># print(board[user_input],end=&quot;\n&quot;)</span>
+            <span class="s0">show_board</span><span class="s2">()</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s1">break</span>
+
+
+<span class="s1">def </span><span class="s0">comp_pick_position</span><span class="s2">():</span>
+   <span class="s1">global </span><span class="s0">user_input</span>
+   <span class="s1">while True</span><span class="s2">:</span>
+      <span class="s0">show_board</span><span class="s2">()</span>
+      <span class="s0">comp_input </span><span class="s2">= </span><span class="s0">random</span><span class="s2">.</span><span class="s0">randint</span><span class="s2">(</span><span class="s4">1</span><span class="s2">, </span><span class="s4">9</span><span class="s2">)</span>
+      <span class="s1">if </span><span class="s0">comp_input </span><span class="s2">&gt;= </span><span class="s4">1 </span><span class="s1">and </span><span class="s0">comp_input </span><span class="s2">&lt;= </span><span class="s4">9</span><span class="s2">:</span>
+         <span class="s0">comp_input </span><span class="s2">-= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">comp_input </span><span class="s1">in </span><span class="s0">user_input_Hist</span><span class="s2">:</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+      <span class="s1">else</span><span class="s2">:</span>
+         <span class="s3"># animations</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is picking its position&quot;</span><span class="s2">)</span>
+         <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">1</span><span class="s2">)</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is picking its position.&quot;</span><span class="s2">)</span>
+         <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">1</span><span class="s2">)</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is picking its position..&quot;</span><span class="s2">)</span>
+         <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">1</span><span class="s2">)</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer is picking its position...&quot;</span><span class="s2">)</span>
+         <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">1</span><span class="s2">)</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s0">user_input_Hist</span><span class="s2">.</span><span class="s0">append</span><span class="s2">(</span><span class="s0">comp_input</span><span class="s2">)</span>
+         <span class="s0">board</span><span class="s2">[</span><span class="s0">comp_input</span><span class="s2">] = </span><span class="s0">comp_element</span>
+         <span class="s3"># clear_screen()</span>
+         <span class="s3"># print(board[comp_],end=&quot;\n&quot;)</span>
+         <span class="s0">show_board</span><span class="s2">()</span>
+         <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">1.5</span><span class="s2">)</span>
+         <span class="s0">clear_screen</span><span class="s2">()</span>
+         <span class="s1">break</span>
+
+<span class="s1">def </span><span class="s0">winn_los_tie</span><span class="s2">():</span>
+   <span class="s1">global </span><span class="s0">check_string</span>
+   <span class="s0">check_string </span><span class="s2">= </span><span class="s0">all</span><span class="s2">(</span><span class="s0">isinstance</span><span class="s2">(</span><span class="s0">char</span><span class="s2">, </span><span class="s0">str</span><span class="s2">) </span><span class="s1">for </span><span class="s0">char </span><span class="s1">in </span><span class="s0">board</span><span class="s2">)</span>
+   <span class="s1">global </span><span class="s0">quit_after_turn</span>
+   <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">0</span>
+   <span class="s1">global </span><span class="s0">user_points</span>
+   <span class="s1">global </span><span class="s0">comp_points</span>
+   <span class="s1">while True</span><span class="s2">:</span>
+      <span class="s3">#Check hoz spaces</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">0</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">1</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">2</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">1</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">1</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">3</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">5</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">6</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">7</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">8</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">7</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">7</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s3">#Check vert spaces</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">0</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">3</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">6</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">3</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">3</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">1</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">7</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">2</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">5</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">8</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">5</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">5</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s3"># Check diagonal</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">0</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">8</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">2</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s0">board</span><span class="s2">[</span><span class="s4">6</span><span class="s2">]:</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] == </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;You win!&quot;</span><span class="s2">)</span>
+            <span class="s0">user_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+         <span class="s1">if </span><span class="s0">board</span><span class="s2">[</span><span class="s4">4</span><span class="s2">] != </span><span class="s5">&quot;X&quot;</span><span class="s2">:</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Computer wins!&quot;</span><span class="s2">)</span>
+            <span class="s0">comp_points </span><span class="s2">+= </span><span class="s4">1</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">1</span>
+      <span class="s1">if </span><span class="s0">check_string </span><span class="s2">== </span><span class="s4">1 </span><span class="s1">and </span><span class="s0">quit_after_turn </span><span class="s2">== </span><span class="s4">0</span><span class="s2">:</span>
+         <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;Tie!&quot;</span><span class="s2">)</span>
+      <span class="s1">if </span><span class="s0">quit_after_turn </span><span class="s2">== </span><span class="s4">1</span><span class="s2">:</span>
+         <span class="s1">break</span>
+      <span class="s1">else</span><span class="s2">:</span>
+         <span class="s1">break</span>
+
+
+<span class="s1">def </span><span class="s0">quit_game_loop</span><span class="s2">():</span>
+   <span class="s1">global </span><span class="s0">board</span>
+   <span class="s1">global </span><span class="s0">check_string</span>
+   <span class="s1">global </span><span class="s0">quit_after_turn</span>
+   <span class="s1">while True</span><span class="s2">:</span>
+      <span class="s1">if </span><span class="s0">check_string </span><span class="s2">== </span><span class="s4">1 </span><span class="s1">or </span><span class="s0">quit_after_turn </span><span class="s2">== </span><span class="s4">1</span><span class="s2">:</span>
+         <span class="s0">user_quit_input </span><span class="s2">= </span><span class="s0">input</span><span class="s2">(</span><span class="s5">&quot;Want to quit? (y/n):&quot;</span><span class="s2">)</span>
+         <span class="s1">if </span><span class="s0">user_quit_input </span><span class="s2">== </span><span class="s5">&quot;y&quot;</span><span class="s2">:</span>
+            <span class="s0">sys</span><span class="s2">.</span><span class="s0">exit</span><span class="s2">()</span>
+         <span class="s1">if </span><span class="s0">user_quit_input </span><span class="s2">== </span><span class="s5">&quot;n&quot;</span><span class="s2">:</span>
+            <span class="s0">check_string </span><span class="s2">= </span><span class="s4">0</span>
+            <span class="s0">quit_after_turn </span><span class="s2">= </span><span class="s4">0</span>
+            <span class="s0">user_input_Hist</span><span class="s2">.</span><span class="s0">clear</span><span class="s2">()</span>
+            <span class="s0">board </span><span class="s2">= [</span><span class="s4">1</span><span class="s2">, </span><span class="s4">2</span><span class="s2">, </span><span class="s4">3</span><span class="s2">, </span><span class="s4">4</span><span class="s2">, </span><span class="s4">5</span><span class="s2">, </span><span class="s4">6</span><span class="s2">, </span><span class="s4">7</span><span class="s2">, </span><span class="s4">8</span><span class="s2">, </span><span class="s4">9</span><span class="s2">]</span>
+            <span class="s3"># restart animation</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;restart.&quot;</span><span class="s2">)</span>
+            <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;restart..&quot;</span><span class="s2">)</span>
+            <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s0">print</span><span class="s2">(</span><span class="s5">&quot;restart...&quot;</span><span class="s2">)</span>
+            <span class="s0">time</span><span class="s2">.</span><span class="s0">sleep</span><span class="s2">(</span><span class="s4">0.5</span><span class="s2">)</span>
+            <span class="s0">clear_screen</span><span class="s2">()</span>
+            <span class="s0">user_pick_position</span><span class="s2">()</span>
+      <span class="s1">else</span><span class="s2">:</span>
+         <span class="s1">break</span>
+
+
+
+
+<span class="s1">def </span><span class="s0">main</span><span class="s2">():</span>
+   <span class="s1">while True</span><span class="s2">:</span>
+      <span class="s0">user_pick_position</span><span class="s2">()</span>
+      <span class="s0">winn_los_tie</span><span class="s2">()</span>
+      <span class="s0">quit_game_loop</span><span class="s2">()</span>
+      <span class="s0">comp_pick_position</span><span class="s2">()</span>
+      <span class="s0">winn_los_tie</span><span class="s2">()</span>
+      <span class="s0">quit_game_loop</span><span class="s2">()</span>
+<span class="s0">main</span><span class="s2">()</span>
+
+
+
+
+</pre>
+</body>
+</html>
